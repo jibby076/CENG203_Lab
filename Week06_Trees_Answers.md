@@ -2,52 +2,61 @@
 
 **Name:** Muhammad Jibreel Habib Adam | **Number:** 240304138 | **Lab Date:** 05.11.2026
 
-Code: the `Tree\` folder + `Labs\Week06.cpp` in the project (the `// TODO` bodies are written separately).
-Written answers are below, in order (Q1-Q10).
+I wrote the code in the `Tree\` folder and in `Labs\Week06.cpp`, built the project, and ran option 6. The output matched the expected lines for Q2-Q9. My written answers are below.
 
-Trees used below:
+Tree used in Q1, Q2, Q3 and Q10c (T2):
 
 ```
-        T (Q1, Q2, Q3 and T2 of Q10c)         BST (Q4-Q7)
-             1                                   10
-           /   \                               /    \
-          2     3                             5      15
-         / \     \                           / \    /  \
-        4   5     6                         3   7  12  20
+        1
+      /   \
+     2     3
+    / \     \
+   4   5     6
+```
+
+BST used in Q4-Q7:
+
+```
+        10
+      /    \
+     5      15
+    / \    /  \
+   3   7  12  20
 ```
 
 ---
 
 ## Q1 - Tree Vocabulary (5 pts)
 
-**a) Fill in the table.**
+**a) Table**
 
-| Term | Your answer |
+| Term | Answer |
 |---|---|
-| root | **1** |
-| leaves | **4, 5, 6** |
-| internal nodes | **1, 2, 3** |
-| parent of 5 / children of 3 | parent of 5 = **2**; children of 3 = **6** (only the right child) |
-| siblings of 4 | **5** |
-| level of node 6 | **2** (root is level 0) |
-| depth of node 4 | **2** |
-| height of node 2 | **1** (one edge down to 4 or 5) |
-| height of the tree | **2** |
-| degree of node 3 / degree of the tree | degree(3) = **1**; degree of the tree = **2** |
-| number of edges | **5** (n - 1 = 6 - 1) |
-| path from 1 to 6 | **1 - 3 - 6** |
-| ancestors of 5 / descendants of 2 | ancestors of 5 = **{2, 1}**; descendants of 2 = **{4, 5}** |
+| root | 1 |
+| leaves | 4, 5, 6 |
+| internal nodes | 1, 2, 3 |
+| parent of 5 / children of 3 | parent of 5 = 2; children of 3 = 6 (only the right child) |
+| siblings of 4 | 5 |
+| level of node 6 | 2 (root is level 0) |
+| depth of node 4 | 2 |
+| height of node 2 | 1 (one edge down to 4 or 5) |
+| height of the tree | 2 |
+| degree of node 3 / degree of the tree | degree(3) = 1; degree of the tree = 2 |
+| number of edges | 5 (n - 1 = 6 - 1) |
+| path from 1 to 6 | 1 - 3 - 6 |
+| ancestors of 5 / descendants of 2 | ancestors of 5 = {2, 1}; descendants of 2 = {4, 5} |
 
 **b) Full / perfect / complete / balanced / BST?**
 
-- **Full: NO.** Node 3 has only one child (6); a full tree allows only 0 or 2 children per node.
-- **Perfect: NO.** It is not full (and a perfect tree must be full with every leaf on the same level).
-- **Complete: NO.** The last level is not filled from the left: node 3's *left* slot is empty while its *right* child (6) exists, so there is a gap.
-- **Balanced: YES.** At node 1 the two subtrees both have height 1; at node 2 both have height 0; at node 3 the difference is `height(nullptr) - height(6) = -1 - 0 = 1`, which is within the allowed `<= 1`. Every node satisfies the rule.
-- **Binary search tree: NO.** At the root, the left child **2 is greater than the root 1**, which breaks the rule "every key in the left subtree is smaller than the node". (The tree is not sorted; only the fact that 2 > 1 is enough to disprove it.)
+- Full: no. Node 3 has only one child (6), and a full tree allows only 0 or 2 children per node.
+- Perfect: no. It is not full, and a perfect tree also needs every leaf on the same level.
+- Complete: no. Node 3 has a right child (6) but no left child, so the last level is not filled from the left.
+- Balanced: yes. At node 1 both subtrees have height 1, at node 2 both have height 0, and at node 3 the difference is `|-1 - 0| = 1`, which is allowed. Every node satisfies the rule.
+- Binary search tree: no. The left child of the root is 2, which is greater than the root 1, so the left-subtree rule is already broken.
 
-**c) Why does a tree with n nodes always have exactly n - 1 edges?**
-Every node except the root has **exactly one parent**, and every parent-child link is exactly one edge. So the number of edges equals the number of nodes that have a parent = `n - 1`. (Equivalently: a tree is connected (needs at least n - 1 edges) and acyclic (has no edge to spare), so it has exactly n - 1.)
+**c) Why a tree with n nodes has exactly n - 1 edges**
+
+Every node except the root has exactly one parent, and each parent-child link is one edge. So the number of edges is the number of nodes that have a parent, which is n - 1. Another way to see it: a connected tree needs at least n - 1 edges, and one more edge would create a cycle, so it has exactly n - 1.
 
 ---
 
@@ -62,29 +71,33 @@ Every node except the root has **exactly one parent**, and every parent-child li
 [Q2] nodes = 6  leaves = 3
 ```
 
-**a) Prediction before running:** above (node - left - right; left - node - right; left - right - node). It matches the run.
+**a) Prediction before running**
 
-**b) The moment node 2 is "visited" (its `cout` line runs), in each order:**
+I predicted `1 2 4 5 3 6` for preorder, `4 2 5 1 3 6` for inorder and `4 5 2 6 3 1` for postorder. After running, the output was the same.
+
+**b) The moment node 2 is visited**
 
 | Order | Already returned | Still to come |
 |---|---|---|
-| preorder (node first) | nothing from 2's subtree | the whole left subtree (4) **and** right subtree (5) |
+| preorder (node first) | nothing from 2's subtree | the whole left subtree (4) and right subtree (5) |
 | inorder (node in the middle) | the whole left subtree, node 4 | the whole right subtree (node 5) |
-| postorder (node last) | both children: 4 **and** 5 | nothing of 2's subtree |
+| postorder (node last) | both children: 4 and 5 | nothing of 2's subtree |
 
-**c) Frames of `preorder` on the call stack at the deepest point** (the call `preorder(nullptr)` for node 4's left child):
+**c) Frames of `preorder` at the deepest point**
 
-The path is `preorder(1) -> preorder(2) -> preorder(4) -> preorder(nullptr)`, so there are **4 frames** (the empty call is itself a frame).
+At the moment `preorder(nullptr)` is called for node 4's left child, the stack has four frames: `preorder(1)`, `preorder(2)`, `preorder(4)`, `preorder(nullptr)`. The root is depth 0, so the empty call is at depth 3.
 
-General formula for a tree of height `h`: the deepest empty call sits at depth `h + 1`, so **`h + 2` frames** in total (`h + 1` if you do not count the empty call). For this tree `h = 2`, i.e. `2 + 2 = 4`.
+For a tree of height h, the deepest empty call is at depth h + 1, so there are h + 2 frames in total (h + 1 if you do not count the empty call). Here h = 2, so 2 + 2 = 4.
 
-**d) `countLeaves` and `destroy`:**
+**d) `countLeaves` and `destroy`**
 
-- The **nullptr test must come first** because a leaf has two null children: the test `node->left == nullptr && node->right == nullptr` dereferences `node`. If you tested for a leaf before checking `nullptr`, then when the recursion reaches an empty subtree you would dereference a `nullptr` and crash. The base case `if (node == nullptr) return 0;` guarantees `node` is real before you touch `->left` / `->right`.
-- **Without the leaf test at all**, a node would just return `countLeaves(left) + countLeaves(right)`; a leaf adds 0 + 0 = 0, and every internal node sums zeros, so the whole function returns **0** for every tree.
-- **`destroy` uses postorder** (left, right, node). It is the only correct order because you must free **both subtrees before the node itself**: if you delete a node first you lose the pointers to its children, so those subtrees can never be freed (memory leak) — and with preorder/inorder you would also touch freed/dangling memory.
+The nullptr test has to come first because the leaf test reads `node->left` and `node->right`. When the recursion reaches an empty subtree, `node` is nullptr, so testing for a leaf first would dereference it and crash. The base case makes sure `node` is real before we touch its children.
 
-**Try it:** moving the `cout` line **below** both recursive calls turns `preorder` into **postorder**, so the output becomes `4 5 2 6 3 1`.
+Without the leaf test at all, a leaf returns `0 + 0 = 0`, and every internal node just adds up zeros, so the function returns 0 for every tree.
+
+`destroy` uses postorder (left, right, node). Both subtrees must be freed before the node, because deleting the node first would lose the pointers to its children and those subtrees could never be freed. Preorder or inorder would also touch memory after it was freed.
+
+**Try it:** moving the `cout` below both recursive calls makes `preorder` behave like postorder, so the output becomes `4 5 2 6 3 1`.
 
 ---
 
@@ -97,25 +110,28 @@ General formula for a tree of height `h`: the deepest empty call sits at depth `
 [Q3] level order: 1 2 3 4 5 6
 ```
 
-**a) Trace of `height(root)`** (`height(node) = 1 + max(height(left), height(right))`, empty = -1):
+**a) Trace of `height(root)`**
 
 | Call | Left returns | Right returns | Returns |
 |---|---|---|---|
-| `height(4)` | -1 | -1 | **0** |
-| `height(5)` | -1 | -1 | **0** |
-| `height(2)` | 0 (4) | 0 (5) | **1** |
-| `height(6)` | -1 | -1 | **0** |
-| `height(3)` | -1 | 0 (6) | **1** |
-| `height(1)` | 1 (2) | 1 (3) | **2** |
+| `height(4)` | -1 | -1 | 0 |
+| `height(5)` | -1 | -1 | 0 |
+| `height(2)` | 0 (4) | 0 (5) | 1 |
+| `height(6)` | -1 | -1 | 0 |
+| `height(3)` | -1 | 0 (6) | 1 |
+| `height(1)` | 1 (2) | 1 (3) | 2 |
 
-A leaf gets **0** because both of its children are `nullptr` returning `-1`, and `1 + max(-1, -1) = 1 + (-1) = 0`.
+A leaf returns 0 because its two children are nullptr, so `1 + max(-1, -1) = 1 + (-1) = 0`.
 
-**Total calls = 13**: 6 calls on real nodes + 7 calls on `nullptr` (each of the 12 child slots that is empty; 12 child slots, 5 real children -> 7 null children).
+Total calls: 13. There are 6 calls on real nodes and 7 on nullptr. The tree has 12 child slots, 5 of them hold real children, so 7 are empty.
 
-**b) Node-counting convention** (empty = 0, leaf = 1): the **single line that changes is the base case `return -1;` -> `return 0;`**. The `[Q3]` line then prints `height(root) = 3  height(node 4) = 1  height(empty) = 0`.
-**`isBalanced` still works**, because it only compares `height(left) - height(right)`; adding 1 to *every* height shifts both sides equally, so the differences (and therefore the balance result) are unchanged.
+**b) Node-counting convention**
 
-**c) Trace of `levelOrder(root)`** (push root; loop: pop+print front, push its children left->right):
+The only line that changes is the base case, `return -1;` becomes `return 0;`. The `[Q3]` line then prints `height(root) = 3  height(node 4) = 1  height(empty) = 0`.
+
+`isBalanced` still works. It compares `height(left) - height(right)`, and adding 1 to every height shifts both sides equally, so the differences do not change.
+
+**c) Trace of `levelOrder(root)`**
 
 | Step | Popped and printed | Pushed | Queue after the step (front -> back) |
 |---|---|---|---|
@@ -127,12 +143,13 @@ A leaf gets **0** because both of its children are `nullptr` returning `-1`, and
 | 5 | 5 | - | `[6]` |
 | 6 | 6 | - | `[]` |
 
-Output: **1 2 3 4 5 6**.
+Output: `1 2 3 4 5 6`.
 
-**d) DFS vs BFS, and why a queue:**
-`preorder`, `inorder`, `postorder` are **depth-first (DFS)**; `levelOrder` is **breadth-first (BFS)**.
-Level order needs a **FIFO** queue because it must finish a level (printing nodes in the order they were discovered, left to right) before it starts the next level; a FIFO queue returns the oldest waiting node first, which is exactly the discovery order. The recursive traversals need **no queue** because the **call stack** itself remembers the way back and processes a whole subtree before its sibling.
-Replacing the queue by a `std::stack` and **pushing the right child first, then the left** gives the **preorder** order: `1 2 4 5 3 6`.
+**d) DFS vs BFS, and the queue**
+
+`preorder`, `inorder` and `postorder` are depth-first. `levelOrder` is breadth-first. Level order needs a FIFO queue because it has to finish one level before starting the next, and a queue returns the nodes in the order they were discovered, left to right. The recursive traversals do not need a queue because the call stack remembers the way back and finishes a subtree before its sibling.
+
+If you replace the queue with a stack and push the right child before the left, the output is preorder: `1 2 4 5 3 6`.
 
 ---
 
@@ -147,7 +164,7 @@ Replacing the queue by a `std::stack` and **pushing the right child first, then 
 [Q4] postorder: 3 7 5 12 20 15 10
 ```
 
-**a) BST after inserting 10, 5, 15, 7, 12, 20, 3:**
+**a) BST after the seven insertions**
 
 ```
               10
@@ -157,17 +174,25 @@ Replacing the queue by a `std::stack` and **pushing the right child first, then 
          3   7  12  20
 ```
 
-`insert(7)`: compare **7 vs 10 -> 7 < 10 -> left** to node 5; compare **7 vs 5 -> 7 > 5 -> right** to an empty slot; create the node there. So **7 becomes the right child of 5** (3 comparisons + one empty-slot test).
+For `insert(7)`: compare 7 with 10 (7 < 10, go left), then compare 7 with 5 (7 > 5, go right). The right child of 5 is empty, so 7 is created there. That is two comparisons plus the empty-slot test.
 
-**b) Why `inorder` prints ascending for every BST:** `inorder` = left subtree, node, right subtree. By the BST rule every key in the left subtree is smaller and every key in the right subtree is larger than the node, so recursively the whole left block is printed smaller, then the node, then the whole right block larger -> the sequence is sorted.
+**b) Inorder and saving the shape**
 
-To rebuild the **same shape**, save the **preorder** traversal: it lists the root first, then the entire left subtree, then the entire right subtree, and re-inserting those keys in that order recreates exactly the same tree. **Not inorder**: inorder is sorted, so re-inserting sorted keys builds a degenerate chain, not the original shape.
+Inorder visits the left subtree, then the node, then the right subtree. By the BST rule every key on the left is smaller and every key on the right is larger, so the left block comes out sorted, then the node, then the right block. Doing this at every node gives the whole sequence in ascending order.
 
-**c) When `value == node->data` (current code, `else if (value > node->data)`):** no branch is taken, the function returns `node` unchanged, `inserted` stays `false`, so the duplicate is **rejected** and the tree is unchanged.
+To rebuild the same shape I would save the preorder. It puts the root first, then the whole left subtree, then the whole right subtree, so re-inserting the keys in that order recreates the tree. Inorder is sorted, so re-inserting it would build a chain instead.
 
-If `else if (value > node->data)` is changed to a **plain `else`**, an equal value goes **right**: `insert(10)` walks 10 -> right to 15 -> left to 12 -> left into an empty slot and **inserts a second 10** as the left child of 12, returning **`true`**. `inorder` then prints `3 5 7 10 10 12 15 20` (a duplicate). The BST "set" property is lost, so **`find` and `remove` become ambiguous** — there are two copies and it is undefined which one is found/removed (the left<node<right invariant is now left<=node<right).
+**c) Equal values**
 
-**d) Why `insertInto` returns `TreeNode*` and why every call is `node->left = insertInto(node->left, ...)`:** the recursive call may **create a new node** at an empty slot and returns the root of the resulting subtree. The parent must **store that returned pointer** (`node->left = ...`) so the new node is actually linked into the tree; if you only called `insertInto(node->left, ...)` without assigning, the new node would be returned and immediately discarded (the tree would never contain it). `inserted` is passed as `bool&`, i.e. **by reference through every call**, so when the deepest call sets it to `true`, `insert()` sees the same variable and can return it.
+In the current code, when `value == node->data` neither branch runs, so the function returns `node` unchanged and `inserted` stays false. The duplicate is rejected.
+
+If `else if (value > node->data)` is changed to a plain `else`, an equal value goes right. `insert(10)` then goes 10 -> 15 -> 12 -> empty left slot and adds a second 10 as the left child of 12, and returns true. Inorder prints `3 5 7 10 10 12 15 20`. Now there are two copies of 10, so `find` and `remove` are ambiguous.
+
+**d) Why `insertInto` returns a pointer**
+
+`insertInto` returns a `TreeNode*` because it may create a new node at an empty slot, and the parent has to store that pointer. Writing `node->left = insertInto(node->left, ...)` puts the returned subtree back into the tree. If the call were not assigned, the new node would be returned and then lost.
+
+`inserted` is a `bool&`, so the deepest call sets the same variable that `insert()` checks.
 
 ---
 
@@ -180,21 +205,25 @@ If `else if (value > node->data)` is changed to a **plain `else`**, an equal val
 [Q5] min = 3  max = 20
 ```
 
-**a) Nodes visited:**
+**a) Nodes visited**
 
-- `find(7)`: **10** (7 < 10 -> left) -> **5** (7 > 5 -> right) -> **7** (match -> true).
-- `find(8)`: **10** (8 < 10 -> left) -> **5** (8 > 5 -> right) -> **7** (8 > 7 -> right) -> `nullptr` -> false.
+- `find(7)`: 10 (7 < 10, left), 5 (7 > 5, right), 7 (match, true).
+- `find(8)`: 10 (8 < 10, left), 5 (8 > 5, right), 7 (8 > 7, right), then nullptr (false).
 
-**b) At most `h + 1` nodes** (a root-to-leaf path of `h` edges has `h + 1` nodes):
+**b) How many nodes `find` visits**
 
-- Q4 tree (`h = 2`): at most **3** nodes.
-- chain of five keys (`h = 4`): at most **5** nodes.
-- balanced tree with **1 000 000** keys: `h ~ floor(log2 10^6) = 19`, so at most **20** nodes.
-- Week 3 linked list, worst case: **n = 1 000 000** nodes (a linear scan, O(n)).
+At most h + 1 nodes, because a path of h edges has h + 1 nodes.
 
-**c) `bool findMin(int& value) const` vs `int findMin() const`:** the `bool` lets the function **report whether the tree was empty** (false) instead of returning a key. An `int findMin() const` would have to return *some* int even for an empty tree, but there is no valid key — it would return a garbage/sentinel value the caller cannot distinguish from a real key. The course rule: **class functions report with `bool`; the caller decides what to print.**
+- Q4 tree (h = 2): at most 3.
+- Chain of five keys (h = 4): at most 5.
+- Balanced tree with 1,000,000 keys: h = floor(log2 1,000,000) = 19, so at most 20.
+- Week 3 linked list: worst case all n = 1,000,000 nodes.
 
-**d) Recursive `find`:**
+**c) Why `bool findMin(int& value) const`**
+
+The bool lets the function say whether the tree was empty. An `int findMin() const` would have to return an int even for an empty tree, and there is no valid key to return. It would return some garbage or sentinel value that the caller could not tell apart from a real key.
+
+**d) Recursive `find`**
 
 ```cpp
 static bool findIn(const TreeNode* node, int value)
@@ -208,7 +237,7 @@ static bool findIn(const TreeNode* node, int value)
 bool BST::find(int value) const { return findIn(root, value); }
 ```
 
-The **recursive** version uses **one stack frame per level, O(h)** extra stack; the **iterative loop** uses **O(1)** extra stack (a single `node` pointer). So the loop saves `h` frames — for a chain that is `O(n)` versus constant memory.
+The recursive version uses one stack frame per level, so O(h) extra memory. The loop uses O(1) extra memory, just the current pointer. For a chain that is the difference between O(n) stack frames and constant memory.
 
 ---
 
@@ -222,7 +251,7 @@ The **recursive** version uses **one stack frame per level, O(h)** extra stack; 
 [Q6] chain preorder: 1 2 3 4 5
 ```
 
-**a) The tree built from 1, 2, 3, 4, 5:**
+**a) The tree built from 1, 2, 3, 4, 5**
 
 ```
 1
@@ -236,30 +265,29 @@ The **recursive** version uses **one stack frame per level, O(h)** extra stack; 
         5
 ```
 
-Each new key is larger than all previous ones, so it always goes **right**, producing a single right spine. It is the **linked list of Week 3** in disguise (a degenerate "vine"). `find(5)` visits all **5** nodes (1, 2, 3, 4, 5).
+Every new key is bigger than the previous ones, so it always goes right. The result is a single right spine, which is the Week 3 linked list in disguise. `find(5)` visits 1, 2, 3, 4 and 5, so all five nodes.
 
-**b) Height difference `height(left) - height(right)` at every node:**
+**b) Height differences**
 
-Q4 tree — every node gives **0** (e.g. node 10: left subtree of 5 has height 1, right subtree of 15 has height 1 -> 0). Balanced.
+In the Q4 tree every node has difference 0. For example, at node 10 the left subtree has height 1 and the right subtree has height 1.
 
-Chain 1..5:
+The chain is different:
 
 | Node | height(left) | height(right) | difference |
 |---|---|---|---|
 | 1 | -1 | 3 | -4 |
 | 2 | -1 | 2 | -3 |
-| 3 | -1 | 1 | **-2** |
+| 3 | -1 | 1 | -2 |
 | 4 | -1 | 0 | -1 |
 | 5 | -1 | -1 | 0 |
 
-The **lowest (deepest) node where `|difference| <= 1` breaks is node 3** (`|-1 - 1| = 2`). That single node makes `isBalanced(root)` return false because `isBalanced` requires **every** node to be balanced: `isBalanced(3)` is false, so `isBalanced(2)` is false, so `isBalanced(1)` is false — the `false` propagates all the way up to the root.
+The deepest node where the rule breaks is node 3, with `|-1 - 1| = 2`. Since `isBalanced(3)` is false, `isBalanced(2)` is false, and so is `isBalanced(1)`. The false value propagates up to the root.
 
-**c) Why balance matters:** `find` costs **O(h)**. For `n = 1 000 000`:
-- balanced: `h ~ 20` -> about **20** comparisons;
-- chain: `h = n - 1 = 999 999` -> about **1 000 000** comparisons.
-So balancing is the difference between ~20 and ~1 000 000 steps.
+**c) Why balance matters**
 
-**Rule to insert 1..5 and get height 2:** insert the **median first, then recursively the median of each half** — i.e. the preorder of a balanced BST built from the sorted array. E.g. **3, 1, 5, 2, 4** (or `3, 2, 4, 1, 5`). General rule: *take the middle of the current sorted range as the root, then build the left half and the right half the same way.*
+`find` costs O(h). With 1,000,000 keys, a balanced tree has h around 20, so about 20 comparisons. A chain has h = 999,999, so about 1,000,000 comparisons.
+
+To get height 2 from the keys 1..5, insert the median first and then do the same for each half. One order is 3, 1, 5, 2, 4; another is 3, 2, 4, 1, 5. The general rule is: take the middle of the sorted range as the root, then build the left and right halves the same way.
 
 ```
      3
@@ -268,10 +296,14 @@ So balancing is the difference between ~20 and ~1 000 000 steps.
     \  /
     2 4
 ```
-height = 2.
 
-**d) Cost of the `isBalanced` you wrote, and a one-pass version:**
-It calls `height` at every node, and each `height` walks its whole subtree. On a chain that is `n + (n-1) + ... + 1 = n(n+1)/2 =` **O(n^2)**. A one-pass helper returns the height, or a sentinel `-2` when a subtree is unbalanced:
+Height = 2.
+
+**d) Cost of my `isBalanced`, and a one-pass version**
+
+My `isBalanced` calls `height` at every node, and each `height` call walks the whole subtree. On a chain the cost is `n + (n-1) + ... + 1 = n(n+1)/2`, which is O(n^2).
+
+To do it in one pass, let the helper return the height, or -2 if the subtree is unbalanced:
 
 ```cpp
 static int checkBalance(const TreeNode* node)
@@ -281,13 +313,14 @@ static int checkBalance(const TreeNode* node)
     if (lh == -2) return -2;
     int rh = checkBalance(node->right);
     if (rh == -2) return -2;
-    if (lh - rh > 1 || rh - lh > 1) return -2;   // unbalanced
+    if (lh - rh > 1 || rh - lh > 1) return -2;
     return 1 + (lh > rh ? lh : rh);
 }
 
 bool isBalanced(const TreeNode* node) { return checkBalance(node) != -2; }
 ```
-This visits every node once -> **O(n)**.
+
+This visits each node once, so O(n).
 
 ---
 
@@ -303,9 +336,9 @@ This visits every node once -> **O(n)**.
 [Q7] remove(99) = false
 ```
 
-**a) The tree after each removal:**
+**a) Tree after each removal**
 
-After `remove(3)` (leaf) and `remove(5)` (one child `7` takes its place):
+After `remove(3)`:
 
 ```
         10
@@ -314,47 +347,53 @@ After `remove(3)` (leaf) and `remove(5)` (one child `7` takes its place):
        \   / \
         7 12 20
 ```
-then
+
+After `remove(5)`:
+
 ```
         10
        /  \
       7    15
-          /  \
-         12  20
+           /  \
+          12  20
 ```
 
-After `remove(10)` (two children — successor `12` moves up):
+After `remove(10)`:
 
 ```
         12
        /  \
       7    15
-             \
-              20
+              \
+               20
 ```
 
-**b) For `remove(10)`:** the **inorder successor** is the **smallest key in the right subtree** = the **leftmost** node of the right subtree: go right to 15, then left to **12**. Copying 12 into the root keeps the BST property because 12 is the smallest key greater than 10, so it is still greater than everything in the left subtree (7) and smaller than everything left in the right subtree (15, 20).
-**The predecessor could be used instead** — the largest key in the left subtree (here 7); copying it up and removing it from the left subtree is symmetric and also valid.
+**b) `remove(10)`**
 
-**c) Why the recursive `removeFrom` on the right subtree can never hit the two-children case again:** the successor is the **leftmost** node, so it has **no left child**; it can only be a leaf or have a single (right) child. So when the second `removeFrom` finds it, it takes the leaf/one-child branch only. Consequently `remove` costs **O(h)**: one descent to find the node plus one descent to reach (and remove) the successor.
+The inorder successor is the smallest key in the right subtree, which is the leftmost node there: go right to 15, then left to 12. Copying 12 into the root keeps the BST property because 12 is the smallest key greater than 10. It is still greater than everything in the left subtree (7) and smaller than the rest of the right subtree (15 and 20).
 
-**d) Trace of `remove(5)`** (on the tree after `remove(3)`):
+The predecessor could be used instead. The largest key in the left subtree is 7, and copying it up and deleting it from the left is symmetric.
+
+**c) Why the second `removeFrom` cannot hit two children**
+
+The successor is the leftmost node, so it has no left child. It can only be a leaf or have a right child, so the second `removeFrom` call takes the leaf or one-child branch and never the two-children branch. `remove` therefore costs O(h): one descent to find the node and one descent to find and remove the successor.
+
+**d) Trace of `remove(5)`**
 
 ```
 removeFrom(10, 5):
   5 < 10  ->  node->left = removeFrom(5, 5)
-      removeFrom(5, 5): 5 == 5, node has one child (right = 7, left = null)
+      removeFrom(5, 5): 5 == 5, one child (right = 7, left = null)
         child = 7; delete node 5; return 7
       removed = true
   10->left = 7;  return 10
 ```
 
-So node **5 is deleted**, **7 is returned** to node 10 and becomes its left child. Result: `10` with left `7` and right `15(12,20)`.
+Node 5 is deleted and 7 is returned to node 10, so 7 becomes the left child of 10. The result is 10 with left 7 and right 15(12, 20).
 
-The function ends with **`return node;`** because it must return the (possibly unchanged) root of the subtree it was given so the parent can relink it. `return nullptr;` would **unlink and lose the whole subtree** every time a branch is not the removed node — e.g. descending left to remove something would return `nullptr` and disconnect the entire left subtree (leaking all its nodes).
+The function ends with `return node;` because it has to return the root of the subtree it was given, even when nothing was removed. `remove()` assigns that return value to `root`, and a parent assigns it to its child pointer. If the function returned nullptr, a call that did not remove anything would disconnect the whole subtree it was called on. Since `remove()` does `root = removeFrom(root, ...)`, returning nullptr would even lose the entire tree.
 
-**Try it:**
-Final tree after the run is `12 / (7, 15(20))`. `remove(15)` is the **one-child case** (15 has only the right child 20) -> 20 takes its place; `inorder` prints `7 12 20`. Then `remove(12)` is the **two-children case** (children 7 and 20); successor of 12 is **20** -> 20 moves to the root, 7 stays left; `inorder` prints `7 20`.
+**Try it:** after the run the tree is 12 with children 7 and 15, and 15 has the right child 20. `remove(15)` is the one-child case (15 has only the right child 20), so 20 takes its place and inorder prints `7 12 20`. Then `remove(12)` is the two-children case (children 7 and 20). Its successor is 20, so 20 moves to the root and 7 stays on the left. Inorder prints `7 20`.
 
 ---
 
@@ -367,13 +406,19 @@ Final tree after the run is `12 / (7, 15(20))`. `remove(15)` is the **one-child 
 [Q8] postfix: 3 4 + 5 2 - *
 ```
 
-**a) Why `data` is `std::string` and not `int`:** a node is either a **number or an operator** (`+ - * /`), and an operator cannot be stored as an `int`. Using `string` for every token lets numbers and operators share one node type; the numeric value is converted only when needed (`stod`) during evaluation. It also handles multi-digit numbers.
+**a) Why `data` is a `std::string`**
 
-**b) Why build from postfix and not infix:** in postfix every operator comes **after** its two operands, so whenever an operator is read both operand subtrees are already finished on the stack — building is one left-to-right pass with a stack. For infix you would have to handle **operator precedence, associativity and parentheses** (a real parser / shunting-yard), or find the lowest-precedence operator recursively — much more complex and error-prone.
+A node can be either a number or an operator, and an operator cannot be stored as an int. Using a string for every token lets both kinds share the same node type. The number is converted with `stod` only when evaluating, and multi-digit numbers work too.
 
-**c) Why the first pop is the right child:** postfix lists the **left** operand before the **right**, so the **right** operand is on top of the stack. For `5 2 -`: push 5, push 2; read `-` -> first pop = **2** (right), second pop = **5** (left) -> `5 - 2 = 3`. Popping the other way would build `2 - 5 = -3` (wrong).
+**b) Why build from postfix**
 
-**d) Trace of `buildFromPostfix("3 4 + 5 2 - *")`:**
+In postfix every operator comes after its two operands, so when an operator is read both operand subtrees are already finished on the stack. That makes the build a single left-to-right pass. For infix the builder would have to deal with operator precedence, associativity and parentheses, which needs a real parser or the shunting-yard algorithm.
+
+**c) Why the first pop is the right child**
+
+Postfix writes the left operand before the right operand, so the right operand is the one on top of the stack. For `5 2 -`, push 5, push 2, then read `-`. The first pop is 2 (right child) and the second is 5 (left child), so the node is `5 - 2 = 3`. Popping the other way would give `2 - 5 = -3`.
+
+**d) Trace of `buildFromPostfix("3 4 + 5 2 - *")`**
 
 | Token | Action | Stack after (bottom -> top) |
 |---|---|---|
@@ -387,7 +432,9 @@ Final tree after the run is `12 / (7, 15(20))`. `remove(15)` is the **one-child 
 
 The single node left on the stack is the root `((3 + 4) * (5 - 2))`.
 
-**e) Why preorder prints prefix and postorder prints postfix:** preorder visits the **node (operator) before** its children, so every operator is printed before its operands -> **prefix (Polish)**. Postorder visits the **children before** the node, so every operator is printed after its operands -> **postfix (reverse Polish)**. `printPrefix`/`printPostfix` *are* the preorder/postorder traversals of Q2 — the only difference is that `node->data` is a `string` (operator or number) instead of an `int`.
+**e) Prefix and postfix**
+
+Preorder prints the node before its children, so every operator comes before its operands, which is prefix notation. Postorder prints the children before the node, so every operator comes after its operands, which is postfix notation. `printPrefix` and `printPostfix` are the same as the preorder and postorder traversals from Q2. The only difference is that `data` is a string instead of an int.
 
 ---
 
@@ -402,30 +449,41 @@ The single node left on the stack is the root `((3 + 4) * (5 - 2))`.
 [Q9] Error: Division by zero
 ```
 
-**a) Why parentheses are needed:** the tree stores the **structure** (the evaluation order), but a plain inorder print throws that structure away and produces the flat `3 + 4 * 5`. With the precedence rules a reader computes `3 + (4 * 5) = 23`, while the tree actually means `(3 + 4) * 5 = 35`. Adding `(` `)` around every operator node forces the text to reproduce the tree order, so the reader computes exactly what the tree means.
+**a) Why parentheses are needed**
 
-**b) `evaluate` is a postorder traversal** (left, right, node): it evaluates both children first, then applies the operator. It works on the **tree**, not on the written form, so the *same* tree is evaluated identically whether you print it as prefix, infix or postfix. There is no "preorder evaluation" because **an operator cannot be applied before its operands are known** — the operands must come first, which is exactly postorder.
+The tree stores the order in its shape, but a plain inorder print turns it into a flat expression and loses that shape. For the tree `(3 + 4) * 5`, a plain inorder print gives `3 + 4 * 5`. A reader using precedence would compute `3 + (4 * 5) = 23`, but the tree means `(3 + 4) * 5 = 35`. The parentheses force the printed form to match the tree.
 
-**c) Why `evaluate` throws:** returning `0` would silently produce a plausible-looking but **wrong** number; printing inside the function mixes I/O into the logic and leaves the caller no way to react. A `throw std::runtime_error(...)` propagates the problem to the caller, which can `catch` it and decide what to print. When the `throw` happens inside the `/` node, **stack unwinding** destroys every `evaluate` frame between the throw and the `catch` in `runWeek06`, and control jumps straight to the `catch` block. That is why `[Q9] value = ` is never printed for the second tree: the statement `cout << "[Q9] value = " << value;` is **never reached** — the exception leaves `evaluate` (and the statement) before it can run.
+**b) Which traversal `evaluate` is**
 
-**d) `buildFromPostfix` with bad input:**
-- `"3 +"`: push `3`; then `+` needs **two** operands, but after popping `3` (as the right child) the stack is **empty** and the second `pop` is on an empty stack -> **undefined behaviour / crash**, and the tree is malformed.
-- `"3 4"`: two nodes are pushed but the input ends with **two** nodes on the stack; the code returns `st.top()` (4) and **silently discards** the `3` -> wrong result plus a leaked node.
-- Checks to add: when reading an **operator**, require `st.size() >= 2`; at the **end**, require `st.size() == 1` (and everything we popped must be `nullptr`/cleaned otherwise). On failure throw or return `nullptr`.
+`evaluate` is a postorder traversal: it evaluates the left and right children first and then applies the operator. It works on the tree, not on the printed form, so the same function works for the prefix, infix and postfix versions of the same tree. There is no preorder evaluation because an operator cannot be applied before its operands are known.
 
-**Try it:** `3 4 5 * +` -> infix `(3 + (4 * 5))`, value **23**; `3 4 + 5 *` -> infix `((3 + 4) * 5)`, value **35**.
+**c) Why `evaluate` throws**
+
+Returning 0 would produce a wrong answer that looks valid, and printing inside the function would mix I/O into the logic and give the caller no way to react. `throw std::runtime_error` passes the problem to the caller, which can catch it.
+
+When the throw happens inside the `/` node, stack unwinding destroys all the `evaluate` frames between the throw and the `catch` in `runWeek06`, and control jumps to the catch block. The line `cout << "[Q9] value = " << value;` never runs for the second tree because its argument `evaluate(bad)` throws before anything is printed.
+
+**d) Bad input**
+
+For `"3 +"`: 3 is pushed, then `+` is read. It pops 3 as the right child, but the stack is now empty, so the second pop is undefined behaviour (usually a crash) and the tree is malformed.
+
+For `"3 4"`: both numbers are pushed, the input ends, and the function returns `st.top()`, which is 4. The 3 is silently dropped, so the result is wrong and the node leaks.
+
+I would add a check when reading an operator that `st.size() >= 2`, and a check at the end that `st.size() == 1`. If a check fails, return nullptr or throw.
+
+**Try it:** `3 4 5 * +` gives infix `(3 + (4 * 5))` and value 23. `3 4 + 5 *` gives infix `((3 + 4) * 5)` and value 35.
 
 ---
 
 ## Q10 - Putting It Together (15 pts)
 
-**a) Rebuild the tree from inorder `4 2 5 1 3 6` and preorder `1 2 4 5 3 6`:**
+**a) Rebuild the tree from inorder `4 2 5 1 3 6` and preorder `1 2 4 5 3 6`**
 
-Method: the **first element of preorder is the root**; **find it in inorder** to split the keys into the left and right subtrees; the **sizes** of those two groups tell you how many of the remaining preorder elements belong to each side; recurse.
+The first element of preorder is the root. Find it in inorder to split the keys into left and right subtrees. The sizes of those groups tell you how many of the remaining preorder elements belong to each side, then repeat.
 
-1. Root = **1**. Inorder split: left `[4 2 5]`, right `[3 6]`. Preorder left = next **3** elements `[2 4 5]`, right = `[3 6]`.
-2. Left subtree: root = **2**; inorder `[4 2 5]` -> left `[4]`, right `[5]`; preorder `[2 4 5]` -> left `[4]`, right `[5]`. So 4 and 5 are leaves.
-3. Right subtree: root = **3**; inorder `[3 6]` -> left `[]`, right `[6]`; preorder `[3 6]` -> left `[]`, right `[6]`. So 6 is the right child of 3.
+1. Root = 1. Inorder split: left `[4 2 5]`, right `[3 6]`. Preorder left = next 3 elements `[2 4 5]`, right = `[3 6]`.
+2. Left subtree: root = 2; inorder `[4 2 5]` -> left `[4]`, right `[5]`; preorder `[2 4 5]` -> left `[4]`, right `[5]`. So 4 and 5 are leaves.
+3. Right subtree: root = 3; inorder `[3 6]` -> left `[]`, right `[6]`; preorder `[3 6]` -> left `[]`, right `[6]`. So 6 is the right child of 3.
 
 ```
         1
@@ -435,34 +493,36 @@ Method: the **first element of preorder is the root**; **find it in inorder** to
     4   5   6
 ```
 
-**Preorder + postorder alone are NOT enough.** They do not fix *which side* a lone child is on: e.g. a root `a` with one child `b` gives preorder `a b` and postorder `b a` whether `b` is the left or the right child. Inorder (together with preorder or postorder) is what determines the tree uniquely. (Exception: a **full** binary tree, where every internal node has two children, is fixed by preorder+postorder.)
+Preorder and postorder alone are not enough. A root `a` with a single child `b` gives preorder `a b` and postorder `b a` whether `b` is the left or the right child. Inorder is what tells us which side the child is on.
 
-**b) Binary tree vs Binary search tree:**
+The exception is a full binary tree, where every internal node has two children; there preorder and postorder do determine the tree.
+
+**b) Binary tree vs binary search tree**
 
 | | Binary tree (BT) | Binary search tree (BST) |
 |---|---|---|
-| Rule for the keys | **no ordering rule** — any key may be anywhere | at every node: **left subtree < node < right subtree** |
-| Inorder traversal prints | the keys in **no particular order** (just left-node-right) | the keys in **ascending (sorted) order** |
-| Searching a key | must check nodes — **O(n)** | walk one path — **O(h)**, i.e. **O(log n)** when balanced |
-| Shape is decided by | the build/insertion order (any shape is legal) | the insertion order, subject to the ordering rule |
+| Rule for the keys | no ordering rule, any key may be anywhere | at every node: left subtree < node < right subtree |
+| Inorder traversal prints | the keys in no particular order (just left-node-right) | the keys in ascending order |
+| Searching a key | must check nodes, O(n) | walk one path, O(h), which is O(log n) when balanced |
+| Shape is decided by | the build or insertion order (any shape is legal) | the insertion order, subject to the ordering rule |
 | Example this week | the hand-built Q2 tree | the Q4 BST |
 
-**c) Classify the four trees:**
+**c) Classify the four trees**
 
 | Tree | Full? | Perfect? | Complete? | Balanced? | Height |
 |---|---|---|---|---|---|
-| **T1** | Yes | Yes | Yes | Yes | **2** |
-| **T2** | No (node 3 has 1 child) | No | No (gap: 3's left empty, right = 6) | Yes | **2** |
-| **T3** | No (nodes with 1 child) | No | No (level 1 only has a right child) | No (node 1: -1 vs 3) | **4** |
-| **T4** | No (node 3 has 1 child) | No | Yes (last level filled left→right) | Yes | **2** |
+| T1 | Yes | Yes | Yes | Yes | 2 |
+| T2 | No (node 3 has 1 child) | No | No (gap: 3's left is empty, right is 6) | Yes | 2 |
+| T3 | No (nodes with 1 child) | No | No (level 1 only has a right child) | No (node 1: -1 vs 3) | 4 |
+| T4 | No (node 3 has 1 child) | No | Yes (last level filled left to right) | Yes | 2 |
 
-**d) File-system traversals:**
+**d) File-system traversals**
 
-1. **Print the folder tree with one indentation step per level** -> **level order (BFS)** (or a preorder DFS that carries the depth); BFS naturally handles one level at a time, so `depth` = indentation.
-2. **Compute the size of every folder from its files and subfolders** -> **postorder** (children/subfolders before the parent), the same reason `destroy` frees children first.
-3. **Print BST keys in ascending order** -> **inorder**.
-4. **Find the node closest to the root that satisfies a condition** -> **level order (BFS)**: the first node found is guaranteed to be the shallowest (closest to the root).
+1. Print the folder tree with one indentation step per level: level order (BFS), or a preorder DFS that carries the depth. BFS handles one level at a time, so the depth gives the indentation.
+2. Compute the size of every folder from its files and subfolders: postorder, because the children and subfolders must be done before the parent. This is the same reason `destroy` frees children first.
+3. Print BST keys in ascending order: inorder.
+4. Find the node closest to the root that satisfies a condition: level order (BFS), because the first node found is the shallowest.
 
-**e) Commit and push (Week 6 - trees). Repository URL:**
+**e) Repository**
 
 `https://github.com/jibby076/CENG203_Lab`
