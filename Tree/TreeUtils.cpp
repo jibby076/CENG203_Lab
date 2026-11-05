@@ -15,44 +15,84 @@ TreeNode* makeNode(int value)
 // ============================ Q2 ============================
 void preorder(const TreeNode* node)
 {
-    // TODO: base case; print; left; right
+    if (node == nullptr)
+        return;
+    cout << node->data << " ";
+    preorder(node->left);
+    preorder(node->right);
 }
 
 void inorder(const TreeNode* node)
 {
-    // TODO: left; print; right
+    if (node == nullptr)
+        return;
+    inorder(node->left);
+    cout << node->data << " ";
+    inorder(node->right);
 }
 
 void postorder(const TreeNode* node)
 {
-    // TODO: left; right; print
+    if (node == nullptr)
+        return;
+    postorder(node->left);
+    postorder(node->right);
+    cout << node->data << " ";
 }
 
 int countNodes(const TreeNode* node)
 {
-    return 0;                       // TODO: 1 + left + right
+    if (node == nullptr)
+        return 0;
+    return 1 + countNodes(node->left) + countNodes(node->right);
 }
 
 int countLeaves(const TreeNode* node)
 {
-    return 0;                       // TODO
+    if (node == nullptr)
+        return 0;
+    if (node->left == nullptr && node->right == nullptr)
+        return 1;
+    return countLeaves(node->left) + countLeaves(node->right);
 }
 
 // ============================ Q3 ============================
 int height(const TreeNode* node)
 {
-    return -1;                      // TODO: 1 + the taller subtree
+    if (node == nullptr)
+        return -1;
+    int leftHeight = height(node->left);
+    int rightHeight = height(node->right);
+    return 1 + (leftHeight > rightHeight ? leftHeight : rightHeight);
 }
 
 void levelOrder(const TreeNode* node)
 {
-    // TODO: std::queue<const TreeNode*>; push root; pop, print, push kids
+    if (node == nullptr)
+        return;
+    queue<const TreeNode*> q;
+    q.push(node);
+    while (!q.empty()) {
+        const TreeNode* current = q.front();
+        q.pop();
+        cout << current->data << " ";
+        if (current->left != nullptr)
+            q.push(current->left);
+        if (current->right != nullptr)
+            q.push(current->right);
+    }
 }
 
 // ============================ Q6 ============================
 bool isBalanced(const TreeNode* node)
 {
-    return false;                   // TODO: compare the heights, recurse
+    if (node == nullptr)
+        return true;
+    int leftHeight = height(node->left);
+    int rightHeight = height(node->right);
+    if (leftHeight - rightHeight > 1 || rightHeight - leftHeight > 1)
+        return false;
+    return isBalanced(node->left) && isBalanced(node->right);
 }
 
 // ============================ memory ============================

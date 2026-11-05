@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -27,6 +27,9 @@
     </Filter>
     <Filter Include="Recursion">
       <UniqueIdentifier>{7E2142B7-4616-4983-B55E-3EBD5CF29835}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Tree">
+      <UniqueIdentifier>{5F2C7E31-8A4D-4B9C-9E1F-2D6B8C0A3F57}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -73,13 +76,13 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Tree\BST.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Tree</Filter>
     </ClCompile>
     <ClCompile Include="Tree\ExpressionTreecpp.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Tree</Filter>
     </ClCompile>
     <ClCompile Include="Tree\TreeUtils.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Tree</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -117,16 +120,16 @@
       <Filter>Recursion</Filter>
     </ClInclude>
     <ClInclude Include="Tree\BST.h">
-      <Filter>Header Files</Filter>
+      <Filter>Tree</Filter>
     </ClInclude>
     <ClInclude Include="Tree\ExpressionTree.h">
-      <Filter>Header Files</Filter>
+      <Filter>Tree</Filter>
     </ClInclude>
     <ClInclude Include="Tree\TreeNode.h">
-      <Filter>Header Files</Filter>
+      <Filter>Tree</Filter>
     </ClInclude>
     <ClInclude Include="Tree\TreeUtils.h">
-      <Filter>Header Files</Filter>
+      <Filter>Tree</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
