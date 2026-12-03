@@ -29,7 +29,10 @@
       <UniqueIdentifier>{7E2142B7-4616-4983-B55E-3EBD5CF29835}</UniqueIdentifier>
     </Filter>
     <Filter Include="Tree">
-      <UniqueIdentifier>{5F2C7E31-8A4D-4B9C-9E1F-2D6B8C0A3F57}</UniqueIdentifier>
+      <UniqueIdentifier>{5F2C9C31-8A4D-4B9C-9E1F-2D6B8C0A3F57}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Hash">
+      <UniqueIdentifier>{A7C9C0D4-6C53-4F29-8A24-3F851D51B7B6}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -74,6 +77,18 @@
     </ClCompile>
     <ClCompile Include="Labs\Week06.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Labs\Week08.cpp">
+      <Filter>Labs</Filter>
+    </ClCompile>
+    <ClCompile Include="Hash\HashFunctions.cpp">
+      <Filter>Hash</Filter>
+    </ClCompile>
+    <ClCompile Include="Hash\HashTableChaining.cpp">
+      <Filter>Hash</Filter>
+    </ClCompile>
+    <ClCompile Include="Hash\HashTableOpen.cpp">
+      <Filter>Hash</Filter>
     </ClCompile>
     <ClCompile Include="Tree\BST.cpp">
       <Filter>Tree</Filter>
@@ -130,6 +145,15 @@
     </ClInclude>
     <ClInclude Include="Tree\TreeUtils.h">
       <Filter>Tree</Filter>
+    </ClInclude>
+    <ClInclude Include="Hash\HashFunctions.h">
+      <Filter>Hash</Filter>
+    </ClInclude>
+    <ClInclude Include="Hash\HashTableChaining.h">
+      <Filter>Hash</Filter>
+    </ClInclude>
+    <ClInclude Include="Hash\HashTableOpen.h">
+      <Filter>Hash</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
