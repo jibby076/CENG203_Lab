@@ -34,6 +34,9 @@
     <Filter Include="Hash">
       <UniqueIdentifier>{A7C9C0D4-6C53-4F29-8A24-3F851D51B7B6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Heap">
+      <UniqueIdentifier>{0C7B3A6D-1F2E-4A8C-9B7D-6E5F4A3C2D10}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -78,6 +81,9 @@
     <ClCompile Include="Labs\Week06.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Labs\Week07.cpp">
+      <Filter>Labs</Filter>
+    </ClCompile>
     <ClCompile Include="Labs\Week08.cpp">
       <Filter>Labs</Filter>
     </ClCompile>
@@ -89,6 +95,12 @@
     </ClCompile>
     <ClCompile Include="Hash\HashTableOpen.cpp">
       <Filter>Hash</Filter>
+    </ClCompile>
+    <ClCompile Include="Heap\MaxHeap.cpp">
+      <Filter>Heap</Filter>
+    </ClCompile>
+    <ClCompile Include="Heap\PriorityQueue.cpp">
+      <Filter>Heap</Filter>
     </ClCompile>
     <ClCompile Include="Tree\BST.cpp">
       <Filter>Tree</Filter>
@@ -103,6 +115,12 @@
   <ItemGroup>
     <ClInclude Include="Labs\Labs.h">
       <Filter>Labs</Filter>
+    </ClInclude>
+    <ClInclude Include="Heap\MaxHeap.h">
+      <Filter>Heap</Filter>
+    </ClInclude>
+    <ClInclude Include="Heap\PriorityQueue.h">
+      <Filter>Heap</Filter>
     </ClInclude>
     <ClInclude Include="LinkedList\Node.h">
       <Filter>LinkedList</Filter>
