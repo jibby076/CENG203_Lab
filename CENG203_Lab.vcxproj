@@ -147,6 +147,8 @@
     <ClCompile Include="Hash\HashFunctions.cpp" />
     <ClCompile Include="Hash\HashTableChaining.cpp" />
     <ClCompile Include="Hash\HashTableOpen.cpp" />
+    <ClCompile Include="Labs\Week09.cpp" />
+    <ClCompile Include="Graph\Graph.cpp" />
     <ClCompile Include="Heap\MaxHeap.cpp" />
     <ClCompile Include="Heap\PriorityQueue.cpp" />
     <ClCompile Include="LinkedList\DoublyLinkedList.cpp" />
@@ -166,6 +168,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Labs\Labs.h" />
+    <ClInclude Include="Graph\Graph.h" />
     <ClInclude Include="Heap\MaxHeap.h" />
     <ClInclude Include="Heap\PriorityQueue.h" />
     <ClInclude Include="LinkedList\Node.h" />

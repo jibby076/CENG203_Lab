@@ -37,6 +37,9 @@
     <Filter Include="Heap">
       <UniqueIdentifier>{0C7B3A6D-1F2E-4A8C-9B7D-6E5F4A3C2D10}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Graph">
+      <UniqueIdentifier>{6A8D0F42-7C31-4E9B-8A5D-3B2F1C9E7D64}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -96,6 +99,12 @@
     <ClCompile Include="Hash\HashTableOpen.cpp">
       <Filter>Hash</Filter>
     </ClCompile>
+    <ClCompile Include="Labs\Week09.cpp">
+      <Filter>Labs</Filter>
+    </ClCompile>
+    <ClCompile Include="Graph\Graph.cpp">
+      <Filter>Graph</Filter>
+    </ClCompile>
     <ClCompile Include="Heap\MaxHeap.cpp">
       <Filter>Heap</Filter>
     </ClCompile>
@@ -115,6 +124,9 @@
   <ItemGroup>
     <ClInclude Include="Labs\Labs.h">
       <Filter>Labs</Filter>
+    </ClInclude>
+    <ClInclude Include="Graph\Graph.h">
+      <Filter>Graph</Filter>
     </ClInclude>
     <ClInclude Include="Heap\MaxHeap.h">
       <Filter>Heap</Filter>

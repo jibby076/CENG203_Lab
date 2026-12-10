@@ -14,6 +14,7 @@ int main()                          // the ONLY main() of the project
         cout << " 6. Week 6 - Trees and BSTs" << endl;
         cout << " 7. Week 7 - Heaps and priority queues" << endl;
         cout << " 8. Week 8 - Hashing and hash tables" << endl;
+        cout << " 9. Week 9 - Graphs" << endl;
         cout << " 0. Exit" << endl;
         cout << "Your choice: ";
         cin >> choice;
@@ -26,6 +27,7 @@ int main()                          // the ONLY main() of the project
         case 6:  runWeek06(); break;
         case 7:  runWeek07(); break;
         case 8:  runWeek08(); break;
+        case 9:  runWeek09(); break;
         case 0:  cout << "Bye!" << endl; break;
         default: cout << "Invalid choice!" << endl;
         }
