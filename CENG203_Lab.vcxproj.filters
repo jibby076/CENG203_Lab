@@ -102,7 +102,13 @@
     <ClCompile Include="Labs\Week09.cpp">
       <Filter>Labs</Filter>
     </ClCompile>
+    <ClCompile Include="Labs\Week10.cpp">
+      <Filter>Labs</Filter>
+    </ClCompile>
     <ClCompile Include="Graph\Graph.cpp">
+      <Filter>Graph</Filter>
+    </ClCompile>
+    <ClCompile Include="Graph\WeightedGraph.cpp">
       <Filter>Graph</Filter>
     </ClCompile>
     <ClCompile Include="Heap\MaxHeap.cpp">
@@ -126,6 +132,9 @@
       <Filter>Labs</Filter>
     </ClInclude>
     <ClInclude Include="Graph\Graph.h">
+      <Filter>Graph</Filter>
+    </ClInclude>
+    <ClInclude Include="Graph\WeightedGraph.h">
       <Filter>Graph</Filter>
     </ClInclude>
     <ClInclude Include="Heap\MaxHeap.h">
